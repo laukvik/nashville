@@ -2631,21 +2631,6 @@ body[data-ui-theme="dark"] #sectionLyricsDialog .part-lyrics-footer{background:#
     display:none!important;
   }
 }
-/* In ordinary Nashville mode, extension chords use the same edit/display
-   split as slash chords. Unfocused inputs show a typeset, noninteractive
-   overlay; focused inputs show the exact raw source for editing. */
-@media screen {
-  body:not(.stage):not(.view-chords) #pages .bar > input.beat.chord-styled:not(:focus) {
-    color:transparent!important;
-    caret-color:transparent!important;
-  }
-  body:not(.stage):not(.view-chords) #pages .bar > input.beat.chord-styled:not(:focus) + .chord-view {
-    display:flex!important;
-  }
-  body:not(.stage):not(.view-chords) #pages .bar > input.beat.chord-styled:focus + .chord-view {
-    display:none!important;
-  }
-}
 /* Compact enough for A4, including slash chords with raised extensions. */
 @media print {
   #pages .bar > .chord-view .chord-slash {opacity:1;}
@@ -2663,6 +2648,122 @@ body[data-ui-theme="dark"] #sectionLyricsDialog .part-lyrics-footer{background:#
   html[data-duo-stage="true"] { background-color:#081421!important; color-scheme:dark; }
 }
 @media print { html { background:#fff!important; color-scheme:light!important; } }
+</style>
+
+<style id="section-playback-styles">
+/* Isolated on-screen sound controls; A4 print remains exactly as before. */
+@media screen {
+  #pages .section-play {
+    flex:0 0 auto!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    gap:7px!important;min-width:84px;min-height:38px!important;height:38px!important;padding:0 12px!important;
+    border:1px solid #a4bbd7!important;border-radius:9px!important;background:#edf4ff!important;
+    color:#1451aa!important;font-size:13px!important;font-weight:750!important;line-height:1!important;
+    box-shadow:none!important;white-space:nowrap!important;cursor:pointer!important;touch-action:manipulation;
+    transition:background .15s ease,border-color .15s ease,color .15s ease;
+  }
+  #pages .section-play:hover {background:#dceaff!important;border-color:#5e8fcb!important;}
+  #pages .section-play:focus-visible {outline:3px solid #77a9f7!important;outline-offset:2px!important;}
+  #pages .section-play-icon {width:17px!important;height:17px!important;fill:currentColor!important;stroke:none!important;flex-shrink:0;}
+  #pages .section-play .stop-symbol {display:none;}
+  #pages .section-play[aria-pressed="true"] {background:#1256ce!important;border-color:#1256ce!important;color:#fff!important;}
+  #pages .section-play[aria-pressed="true"] .play-symbol {display:none;}
+  #pages .section-play[aria-pressed="true"] .stop-symbol {display:block;}
+  #pages .section-play-mobile {display:none!important;}
+  #pages .section.is-audio-playing .section-title {color:#1558ba!important;}
+  #pages .music-row .bar.is-audio-active-bar {box-shadow:inset 0 0 0 2px rgba(26,91,201,.3)!important;}
+  #pages .beat.is-audio-active-beat {background:rgba(34,110,226,.17)!important;box-shadow:inset 0 0 0 2px #4389e9!important;}
+  body[data-ui-theme="dark"] #pages .section-play,
+  .stage #pages .section-play {background:#203a58!important;border-color:#57718d!important;color:#e2f0ff!important;}
+  body[data-ui-theme="dark"] #pages .section-play:hover,
+  .stage #pages .section-play:hover {background:#32577c!important;}
+  body[data-ui-theme="dark"] #pages .section-play[aria-pressed="true"],
+  .stage #pages .section-play[aria-pressed="true"] {background:#2b68d8!important;border-color:#8fb7ff!important;color:#fff!important;}
+  body[data-ui-theme="dark"] #pages .section.is-audio-playing .section-title,
+  .stage #pages .section.is-audio-playing .section-title {color:#94c1ff!important;}
+  .stage #pages .section-tools {display:flex!important;visibility:visible!important;}
+  .stage #pages .section-tools > :not(.section-play) {display:none!important;}
+  .stage #pages .beat.is-audio-active-beat {background:rgba(77,154,255,.28)!important;box-shadow:inset 0 0 0 2px #99c3ff!important;}
+  .stage #pages .music-row .bar.is-audio-active-bar {box-shadow:inset 0 0 0 2px #5481bc!important;}
+}
+@media screen and (max-width:800px) {
+  /* The main A4 chord grid scrolls sideways on phones. Playback must not. */
+  #pages .section-play-toolbar {display:none!important;}
+  #pages .section-play-mobile {display:inline-flex!important;min-width:44px!important;width:44px!important;height:44px!important;padding:0!important;}
+  #pages .section-play-mobile .section-play-label {display:none!important;}
+  #pages .section-play-mobile .section-play-icon {width:21px!important;height:21px!important;}
+  #pages .section-heading {gap:9px!important;}
+  #pages .section-heading > .section-title {flex:1 1 auto;min-width:0;}
+  .stage #pages .section-play-toolbar {display:none!important;}
+}
+@media print {
+  #pages .section-play {display:none!important;}
+  #pages .section.is-audio-playing .section-title {color:#263343!important;}
+  #pages .music-row .bar.is-audio-active-bar {box-shadow:none!important;}
+  #pages .beat.is-audio-active-beat {background:transparent!important;box-shadow:none!important;}
+}
+</style>
+<style id="staff-notation-styles">
+/* Traditional piano notation – independent of Nashville chord-grid styles. */
+@media screen {
+  body.score-mode #notesModeBtn {background:#e8f1ff!important;border-color:#7da9df!important;color:#1a57a0!important;}
+  body[data-ui-theme="dark"].score-mode #notesModeBtn {background:#214167!important;color:#ecf5ff!important;}
+  body.score-mode #pages>.score-page {overflow:visible;}
+  body.score-mode #pages .score-section {margin-bottom:25px;}
+  body.score-mode #pages .score-row {
+    --score-paper:#fff; width:100%; overflow-x:auto; overflow-y:hidden; margin:0 0 14px;
+    border:1px solid #dce4ee; border-radius:12px;
+    background:var(--score-paper); color:#17273b;
+    -webkit-overflow-scrolling:touch;
+  }
+  body.score-mode #pages .score-svg {display:block;width:100%;height:auto;min-width:860px;}
+  body[data-ui-theme="dark"].score-mode:not(.stage) #pages .score-row {
+    border-color:#40536b;background:#192a3c;color:#f2f6ff;--score-paper:#192a3c;
+  }
+  body.score-mode #pages .score-row .score-beat.is-audio-active-beat {fill:rgba(56,137,230,.19)!important;}
+  body.score-mode #pages .score-row:focus-within {outline:2px solid #468bd7;outline-offset:2px;}
+  body.score-mode .score-section .section-title {color:inherit;}
+  body.stage.score-mode #pages .score-row {border-color:#536e89;background:#112338;color:#e7f1ff;--score-paper:#112338;}
+  body.stage.score-mode #pages .score-row .score-beat.is-audio-active-beat {fill:rgba(76,161,249,.3)!important;}
+  body.stage.score-mode #pages .score-section {background:transparent;}
+  @media (max-width:980px) {
+    .toolbar #notesModeBtn {min-height:39px;}
+    body.score-mode #pages .score-row {max-width:100%;}
+  }
+  .score-measurement-root {position:absolute;left:-100000px;top:0;width:210mm;visibility:hidden;pointer-events:none;z-index:-1;}
+  .score-measure-sheet {
+    width:210mm;height:297mm;box-sizing:border-box;
+    padding:12mm 10mm 11mm;background:white;color:#192536;
+    --score-paper:#fff;
+  }
+  .score-measure-sheet .header {margin-bottom:9mm;}
+  .score-measure-section {margin-bottom:4mm;break-inside:avoid;}
+  .score-measure-heading {height:10mm;font-size:11pt;font-weight:800;display:flex;align-items:center;}
+  .score-measure-sheet .score-row {display:block;width:100%;min-width:0;margin-bottom:2mm;overflow:visible;}
+  .score-measure-sheet .score-svg {display:block;width:100%;min-width:0;height:auto;}
+  .score-measure-sheet .score-row {--score-paper:#fff;}
+}
+@media print {
+  body.score-mode #pages>.score-page {width:210mm!important;height:297mm!important;overflow:hidden!important;
+    padding:12mm 10mm 11mm!important;background:#fff!important;color:#172536!important;}
+  body.score-mode #pages .score-section {margin:0 0 4mm!important;break-inside:avoid!important;}
+  body.score-mode #pages .score-row {display:block!important;break-inside:avoid!important;
+    overflow:hidden!important;width:100%!important;min-width:0!important;height:auto!important;
+    margin:0 0 2mm!important;background:#fff!important;color:#172536!important;--score-paper:#fff!important;}
+  body.score-mode #pages .score-svg {display:block!important;width:100%!important;min-width:0!important;
+    height:auto!important;max-height:none!important;}
+  body.score-mode #pages .score-section .section-title {color:#172536!important;}
+  body.score-mode #pages .score-beat {fill:transparent!important;}
+}
+
+/* The print pagination measurer must also retain physical A4 dimensions
+   when beforeprint fires while entering from Stage mode. */
+.score-measurement-root {position:fixed!important;left:-100000px!important;top:0!important;visibility:hidden!important;pointer-events:none!important;z-index:-1!important;}
+.score-measure-sheet {width:210mm!important;height:297mm!important;min-height:297mm!important;box-sizing:border-box!important;padding:12mm 10mm 11mm!important;background:#fff!important;color:#192536!important;--score-paper:#fff;}
+.score-measure-section {margin:0 0 4mm!important;break-inside:avoid!important;}
+.score-measure-heading {display:flex;align-items:center;height:10mm!important;min-height:10mm!important;font-size:11pt;font-weight:800;}
+.score-measure-sheet .score-row {display:block!important;width:100%!important;min-width:0!important;height:auto!important;overflow:visible!important;margin:0 0 2mm!important;}
+.score-measure-sheet .score-svg {display:block!important;width:100%!important;min-width:0!important;height:auto!important;}
+
 </style>
 </head>
 <body>
@@ -2688,6 +2789,7 @@ body[data-ui-theme="dark"] #sectionLyricsDialog .part-lyrics-footer{background:#
     <!-- REDIGERING: Opprett sangdel, rediger sangtekst, velg taktart. -->
     <button class="primary toolbar-action" id="add" title="Legg til en ny sangdel" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Sangdel</span></button>
     <button class="toolbar-action lyrics-action" id="lyricsBtn" type="button" title="Skriv eller lim inn hele sangteksten" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h4M8.5 12h7M8.5 16h7"/></svg><span>Sangtekst</span></button>
+    <button class="toolbar-action" id="notesModeBtn" type="button" aria-pressed="false" title="Bytt mellom Nashville-akkorder og noter"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5v12M9 5l11-2v12M9 9l11-2"/><ellipse cx="6.4" cy="17.2" rx="3" ry="2.1"/><ellipse cx="17.4" cy="15.2" rx="3" ry="2.1"/></svg><span id="notesModeLabel">Noter</span></button>
     <label class="meter-picker" id="meterPicker" title="Velg taktart for hele sangen"><span aria-hidden="true" class="meter-label">Taktart</span><span aria-hidden="true" class="meter-current" id="meterCurrent">4/4</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg><select id="meter" aria-label="Velg taktart for hele sangen"><option value="4/4">4/4</option><option value="3/4">3/4</option><option value="6/8">6/8</option><option value="2/4">2/4</option><option value="6/4">6/4</option></select></label>
 
     <span class="toolbar-divider" aria-hidden="true"></span>
@@ -2722,6 +2824,7 @@ body[data-ui-theme="dark"] #sectionLyricsDialog .part-lyrics-footer{background:#
         <button data-toolbar-action="print" type="button">Skriv ut / PDF</button>
         <button data-toolbar-action="file" type="button">Filvalg</button>
         <button data-toolbar-action="chords" type="button">Bytt til akkordnavn</button>
+        <button data-toolbar-action="notes" type="button">Vis tradisjonelle noter</button>
         <div class="shortcut-info">Ctrl+S lagre · Ctrl+P skriv ut<br/>Ctrl+Z angre · Esc avslutt scene</div>
       </div>
     </details>
@@ -2949,6 +3052,7 @@ song = clone(library.songs.find(entry => entry.id === activeSongId).song);
 
 let nextId = 1 + Math.max(0, ...song.sections.map(section => section.id));
 let mode = 'numbers';
+let notationMode = false;
 let stage = false;
 let undoStack = [];
 let redoStack = [];
@@ -3201,13 +3305,6 @@ function hasSlashBass(chord) {
   return Boolean(parseNashville(chord)?.bass);
 }
 
-// Decorate all chords that need presentation typography, not only slash chords.
-// The original input text remains untouched for editing, JSON and MIDI export.
-function needsStyledChord(chord) {
-  const parsed = parseNashville(chord);
-  return Boolean(parsed && (parsed.bass || /(?:11|9|7)$/.test(parsed.quality)));
-}
-
 function barHtml(section, barIndex) {
   const bar = section.bars[barIndex];
   if (!bar) return `<div class="bar-pair"><div class="bar empty" style="--meter:${song.meter}" aria-hidden="true"></div></div>`;
@@ -3218,7 +3315,7 @@ function barHtml(section, barIndex) {
     const label = `${section.name} takt ${barIndex + 1}, slag ${i + 1}${value ? ', akkord ' + value : ''}`;
     // Both elements occupy one grid cell. Only the existing input is interactive;
     // the beautifully typeset overlay is visible in read-only, scene and print.
-    return `<input class="beat ${size} ${hasSlashBass(raw)?'chord-with-bass':''} ${needsStyledChord(raw)?'chord-styled':''} ${!validChord(raw)?'invalid':''}" style="grid-column:${i+1};grid-row:1" data-part="${section.id}" data-bar="${barIndex}" data-beat="${i}" aria-label="${esc(label)}" value="${esc(value)}" placeholder="·" ${mode==='names'||stage?'readonly':''} autocomplete="off" spellcheck="false"><span class="chord-view" aria-hidden="true" style="grid-column:${i+1};grid-row:1" data-plain="${esc(value)}">${formattedChordHtml(raw,value)}</span>`;
+    return `<input class="beat ${size} ${hasSlashBass(raw)?'chord-with-bass':''} ${!validChord(raw)?'invalid':''}" style="grid-column:${i+1};grid-row:1" data-part="${section.id}" data-bar="${barIndex}" data-beat="${i}" aria-label="${esc(label)}" value="${esc(value)}" placeholder="·" ${mode==='names'||stage?'readonly':''} autocomplete="off" spellcheck="false"><span class="chord-view" aria-hidden="true" style="grid-column:${i+1};grid-row:1" data-plain="${esc(value)}">${formattedChordHtml(raw,value)}</span>`;
   }).join('');
   return `<div class="bar-pair"><div class="bar" style="--meter:${song.meter}">${slots}</div></div>`;
 }
@@ -3296,6 +3393,9 @@ function section(s,from,to){
    ['delete','minus','Slett sangdel','danger-action']
  ];
  const tools=`<div class="section-tools">
+  <button type="button" class="section-play section-play-toolbar" data-play-section="${s.id}" aria-label="Spill ${esc(s.name)}" aria-pressed="false" title="Spill bare ${esc(s.name)}">
+    <svg class="section-play-icon" aria-hidden="true" viewBox="0 0 24 24"><path class="play-symbol" d="M8 5.5 19 12 8 18.5Z"/><rect class="stop-symbol" x="6.5" y="6.5" width="11" height="11" rx="1.3"/></svg><span class="section-play-label">Spill</span>
+  </button>
   <button class="section-add-button" type="button" data-act="addchosen" data-id="${s.id}" title="Legg til fire takter" aria-label="Legg til takter i ${esc(s.name)}">${ico('plus')}<span>Takt</span></button>
   <button class="section-lyrics-button${s.lyrics?.trim()?' has-section-lyrics':''}" type="button" data-act="editlyrics" data-id="${s.id}" title="Lim inn eller rediger tekst for ${esc(s.name)}" aria-label="Rediger sangdeltekst for ${esc(s.name)}">
     <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M15 3v5h4M9 12h7M9 16h7"/></svg><span>Tekst</span><span class="section-lyrics-dot" aria-hidden="true"></span>
@@ -3304,7 +3404,7 @@ function section(s,from,to){
     <div class="section-dropdown">${actions.map(([act,icon,label,klass])=>`<button type="button" class="${klass}" data-act="${act}" data-id="${s.id}">${ico(icon)}<span>${label}</span></button>`).join('')}</div>
   </details>
  </div>`;
- return `<section class="section" data-section="${s.id}"><div class="section-heading"><input class="section-title" data-name="${s.id}" aria-label="Navn på sangdel" value="${esc(s.name+(from?' (forts.)':''))}" ${stage?'readonly':''}>${tools}</div>${Array.from({length:to-from},(_,i)=>row(s,(from+i)*4,!stage)).join('')}</section>`;
+ return `<section class="section" data-section="${s.id}"><div class="section-heading"><button type="button" class="section-play section-play-mobile" data-play-section="${s.id}" aria-label="Spill ${esc(s.name)}" aria-pressed="false" title="Spill bare ${esc(s.name)}"><svg class="section-play-icon" aria-hidden="true" viewBox="0 0 24 24"><path class="play-symbol" d="M8 5.5 19 12 8 18.5Z"/><rect class="stop-symbol" x="6.5" y="6.5" width="11" height="11" rx="1.3"/></svg><span class="section-play-label">Spill</span></button><input class="section-title" data-name="${s.id}" aria-label="Navn på sangdel" value="${esc(s.name+(from?' (forts.)':''))}" ${stage?'readonly':''}>${tools}</div>${Array.from({length:to-from},(_,i)=>notationMode?StaffNotation.row(s,(from+i)*4):row(s,(from+i)*4,!stage)).join('')}</section>`;
 }
 // Measure actual print geometry in a hidden A4 page instead of estimating row heights.
 // Fragmented sections are reheaded on subsequent pages. All rows contain exactly 4 bars.
@@ -3357,12 +3457,14 @@ function pagesForPrint(){
 
 function render(focus){
  document.body.classList.toggle('view-chords', mode==='names');
- const pages=stage?[song.sections.map(s=>({s,from:0,to:Math.ceil(s.bars.length/4)}))]:pagesForPrint();
+ document.body.classList.toggle('score-mode', notationMode);
+ const pages=stage?[song.sections.map(s=>({s,from:0,to:Math.ceil(s.bars.length/4)}))]:(notationMode?StaffNotation.pagesForPrint():pagesForPrint());
  const screenHeader=`<div class="song-heading-screen">${screenSummary()}</div>`;
- $('#pages').innerHTML=screenHeader+pages.map((blocks,i)=>`<main class="page" aria-label="A4 side ${i+1}">${i===0?header().replace('class="song-heading-section"','class="song-heading-section print-only-header"'):''}${blocks.length?blocks.map(b=>section(b.s,b.from,b.to)).join(''):'<div class="empty-song">Legg til en sangdel for å starte</div>'}<div class="page-count">${i+1} / ${pages.length}</div></main>`).join('');
+ $('#pages').innerHTML=screenHeader+pages.map((blocks,i)=>`<main class="page${notationMode?' score-page':''}" aria-label="A4 side ${i+1}">${i===0?header().replace('class="song-heading-section"','class="song-heading-section print-only-header"'):''}${blocks.length?blocks.map(b=>section(b.s,b.from,b.to)).join(''):'<div class="empty-song">Legg til en sangdel for å starte</div>'}<div class="page-count">${i+1} / ${pages.length}</div></main>`).join('');
  $('#meter').value=song.timeSignature;
  $('#meterCurrent').textContent=song.timeSignature;
  updateChordModeLabel();
+ updateNotationLabel();
  $('#stage').querySelector('.stage-text').textContent=stage?'Avslutt scene':'Scene';
  $('#count').textContent=`${song.sections.length} sangdeler · ${song.sections.reduce((n,s)=>n+s.bars.length,0)} takter · ${pages.length} A4-sider`;
  updateHistory();updateDeleteCounts();updateStageNavigation();fitVisibleChords();requestAnimationFrame(positionInlineLyrics);
@@ -3452,7 +3554,6 @@ function onPageInput(event) {
     overlay.dataset.plain = chord;
   }
   input.classList.toggle('chord-with-bass', hasSlashBass(chord));
-  input.classList.toggle('chord-styled', needsStyledChord(chord));
   fitChord(input);
   input.classList.toggle('invalid', !validChord(chord));
   saveLocal();
@@ -3721,8 +3822,8 @@ const MidiFile = (() => {
     if (/#9/.test(q)) intervals.push(15);
 
     const root = degreePitchClass(parsed.degree, key);
-    const pitches = intervals.map(interval => 48 + root + interval);
-    if (parsed.bass) pitches.push(36 + degreePitchClass(parsed.bass, key));
+    const pitches = intervals.map(interval => 60 + root + interval);
+    if (parsed.bass) pitches.push(48 + degreePitchClass(parsed.bass, key));
     return [...new Set(pitches)].filter(p => p >= 0 && p <= 127).sort((a, b) => a - b);
   }
 
@@ -3884,7 +3985,320 @@ const MidiFile = (() => {
     };
   }
 
-  return Object.freeze({build, timeline});
+  return Object.freeze({build, timeline, chordPitches});
+})();
+
+// Traditional treble-clef notation. One staff, four measures per system.
+// Pitch sets are shared with the MIDI exporter and the per-section audio player.
+const StaffNotation = (() => {
+  'use strict';
+  const LETTERS = ['C','D','E','F','G','A','B'];
+  const NATURAL = {C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+  const MAJOR_SIG = {C:0,G:1,D:2,A:3,E:4,B:5,'F#':6,'C#':7,F:-1,Bb:-2,Eb:-3,Ab:-4,Db:-5,Gb:-6,Cb:-7};
+  const MINOR_SIG = {Am:0,Em:1,Bm:2,'F#m':3,'C#m':4,'G#m':5,'D#m':6,'A#m':7,Dm:-1,Gm:-2,Cm:-3,Fm:-4,Bbm:-5,Ebm:-6,Abm:-7};
+  const SHARP_ORDER=['F','C','G','D','A','E','B'], FLAT_ORDER=['B','E','A','D','G','C','F'];
+  const STAFF_BOTTOM=146, STEP=8, W=1100, H=256;
+  const E4=4*7+2;
+  const escSvg = value => esc(String(value));
+
+  function fifthsFor(rawKey) {
+    const key=parseKey(rawKey||'C');
+    if(!key)return 0;
+    const table=key.minor?MINOR_SIG:MAJOR_SIG;
+    const tonic=key.tonic+(key.minor?'m':'');
+    if(Number.isInteger(table[tonic]))return table[tonic];
+    const alt=Object.entries(table).filter(([name])=>{const k=parseKey(name);return k&&k.pc===key.pc&&k.minor===key.minor;}).sort((a,b)=>Math.abs(a[1])-Math.abs(b[1]));
+    return alt.length?alt[0][1]:0;
+  }
+  function keyAccidentals(fifths) {
+    const acc={C:0,D:0,E:0,F:0,G:0,A:0,B:0};
+    (fifths>0?SHARP_ORDER:FLAT_ORDER).slice(0,Math.abs(fifths)).forEach(letter=>acc[letter]=Math.sign(fifths));
+    return acc;
+  }
+  function degreePc(degree,key){
+    const m=String(degree).match(/^([#b]?)([1-7])$/);
+    if(!m)throw Error('Ugyldig Nashville-grad: '+degree);
+    return (key.pc+(key.minor?minorSteps:majorSteps)[Number(m[2])-1]+(m[1]==='b'?-1:m[1]==='#'?1:0)+120)%12;
+  }
+  function spellDegree(degree,keyRaw,octave){
+    const name=noteFor(degree,keyRaw).replace(/♭/g,'b').replace(/♯/g,'#');
+    const m=name.match(/^([A-G])([#b]{0,2})$/);
+    if(!m)return null;
+    const adjustment=[...m[2]].reduce((v,c)=>v+(c==='#'?1:-1),0);
+    return {letter:m[1],octave,alter:adjustment};
+  }
+  function pitchForLetter(letter,octave,alter=0){return (octave+1)*12+NATURAL[letter]+alter;}
+  function spellingForMidi(midi,rootSpell,rootMidi,quality,slash, keyRaw){
+    if(slash){
+      const degree=spellDegree(slash,keyRaw,3);
+      if(degree){
+        const nearest=degree.octave + Math.round((midi-pitchForLetter(degree.letter,degree.octave,degree.alter))/12);
+        return {...degree,octave:nearest};
+      }
+    }
+    const interval=midi-rootMidi;
+    const dimin7=/(?:dim7|°7)/i.test(quality||'');
+    const intervalSteps={0:0,2:1,3:2,4:2,5:3,6:4,7:4,8:4,9:dimin7?6:5,10:6,11:6,13:8,14:8,15:8,17:10,18:10,21:12};
+    let steps=intervalSteps[interval];
+    if(steps===undefined){
+      const candidates=[];
+      for(let o=2;o<=7;o++)for(const l of LETTERS)for(let a=-2;a<=2;a++){
+        if(pitchForLetter(l,o,a)===midi)candidates.push({letter:l,octave:o,alter:a});
+      }
+      const sig=keyAccidentals(fifthsFor(keyRaw));
+      candidates.sort((a,b)=>Math.abs(a.alter-sig[a.letter])-Math.abs(b.alter-sig[b.letter]));
+      return candidates[0]||{letter:'C',octave:4,alter:0};
+    }
+    const absolute=rootSpell.octave*7+LETTERS.indexOf(rootSpell.letter)+steps;
+    const letter=LETTERS[((absolute%7)+7)%7], octave=Math.floor(absolute/7);
+    const alter=midi-pitchForLetter(letter,octave,0);
+    if(alter>=-2&&alter<=2)return {letter,octave,alter};
+    return spellingForMidi(midi,rootSpell,rootMidi,'',null,keyRaw);
+  }
+  function chordNotes(chord,keyRaw){
+    const parsed=parseNashville(chord);
+    if(!parsed)throw Error('Ukjent akkord: '+chord);
+    const key=parseKey(keyRaw||'C');
+    if(!key)throw Error('Ukjent toneart: '+keyRaw);
+    const pitches=MidiFile.chordPitches(chord,key);
+    const rootMidi=60+degreePc(parsed.degree,key);
+    const rootSpell=spellDegree(parsed.degree,keyRaw||'C',4);
+    const bassMidi=parsed.bass?48+degreePc(parsed.bass,key):null;
+    return pitches.map(midi=>{
+      const isBass=bassMidi!==null&&midi===bassMidi;
+      const spelled=spellingForMidi(midi,rootSpell,rootMidi,parsed.quality,isBass?parsed.bass:null,keyRaw||'C');
+      return {...spelled,midi,bass:isBass,y:STAFF_BOTTOM-STEP*(spelled.octave*7+LETTERS.indexOf(spelled.letter)-E4)};
+    });
+  }
+  function drawClef(){
+    // Unicode musical symbol is available through the browser's music-symbol fallback.
+    return `<text x="17" y="159" font-family="Noto Music,Apple Symbols,Segoe UI Symbol,serif" font-size="89" fill="currentColor" aria-hidden="true">𝄞</text>`;
+  }
+  function drawKeySignature(fifths){
+    if(!fifths)return '';
+    const seq=fifths>0?SHARP_ORDER:FLAT_ORDER;
+    const ySharp={F:82,C:106,G:66,D:98,A:122,E:90,B:114};
+    const yFlat={B:114,E:90,A:122,D:98,G:130,C:106,F:138};
+    return seq.slice(0,Math.abs(fifths)).map((letter,i)=>{
+      const x=75+i*17,y=(fifths>0?ySharp:yFlat)[letter];
+      return `<text x="${x}" y="${y}" font-size="29" font-family="Noto Music,Apple Symbols,serif" fill="currentColor">${fifths>0?'♯':'♭'}</text>`;
+    }).join('');
+  }
+  function drawTimeSignature(sig,x){
+    const [n,d]=sig.split('/');
+    return `<g fill="currentColor" text-anchor="middle" font-family="Georgia,serif" font-size="26" font-weight="700"><text x="${x}" y="110">${n}</text><text x="${x}" y="140">${d}</text></g>`;
+  }
+  function staffLines(x){return Array.from({length:5},(_,i)=>`<path d="M${x} ${82+i*16}H${W-12}" stroke="currentColor" stroke-width="1.6"/>`).join('');}
+  function ledgerLines(x,y){
+    const segments=[];
+    if(y>STAFF_BOTTOM){for(let v=STAFF_BOTTOM;v<=y+0.2;v+=16)segments.push(v);}
+    if(y<82){for(let v=66;v>=y-.2;v-=16)segments.push(v);}
+    return segments.map(v=>`<path d="M${(x-12).toFixed(1)} ${v}h24" stroke="currentColor" stroke-width="1.5"/>`).join('');
+  }
+  function rhythmUnit(sig){return sig==='6/8'?8:4;}
+  function durationPieces(slots,sig){
+    const unit=rhythmUnit(sig);
+    const opts=unit===8
+       ? [[12,1,1],[8,1,0],[6,2,1],[4,2,0],[3,4,1],[2,4,0],[1,8,0]]
+       : [[6,1,1],[4,1,0],[3,2,1],[2,2,0],[1,4,0]];
+    const parts=[];let remaining=slots;
+    while(remaining>0){
+      const option=opts.find(([n])=>n<=remaining)||opts[opts.length-1];
+      parts.push({slots:option[0],type:option[1],dotted:Boolean(option[2])});
+      remaining-=option[0];
+    }
+    return parts;
+  }
+  function drawRest(x,duration){
+    const {type,dotted}=duration;
+    let shape;
+    if(type===1)shape=`<rect x="${x-11}" y="101" width="22" height="6" fill="currentColor"/>`;
+    else if(type===2)shape=`<rect x="${x-10}" y="110" width="20" height="6" fill="currentColor"/>`;
+    else if(type===4)shape=`<path d="M${x-4} 86l8 13-6 12 9 7-10 11 5 6" fill="none" stroke="currentColor" stroke-width="4.3" stroke-linejoin="round" stroke-linecap="round"/>`;
+    else shape=`<path d="M${x+1} 92v40m-2-35q13-5 10 8t-10 2" fill="none" stroke="currentColor" stroke-width="3"/>`;
+    return shape+(dotted?`<circle cx="${x+17}" cy="111" r="2.8" fill="currentColor"/>`:'');
+  }
+  function drawChord(x,notes,duration,signatureState,skipAccidental=false){
+    const chord=notes.filter(n=>!n.bass), bass=notes.filter(n=>n.bass);
+    const type=duration.type,dotted=duration.dotted;
+    let output='';
+    function drawVoice(list,bassVoice){
+      if(!list.length)return;
+      let voice='';
+      const sorted=list.slice().sort((a,b)=>a.y-b.y);
+      const prev=[];
+      for(const n of sorted){
+        const close=prev.some(p=>Math.abs(p.y-n.y)===STEP);
+        const nx=x+(close?8:0);
+        prev.push(n);
+        voice+=ledgerLines(nx,n.y);
+        const key=n.letter+n.octave;
+        const desired=n.alter;
+        const isChanged=(signatureState[key]??signatureState[n.letter])!==desired;
+        if(isChanged&&!skipAccidental){
+          const sign=desired===0?'♮':desired>0?'♯':'♭';
+          const anchorY=n.y+9;
+          // Shift neighboring accidentals to the left to prevent collision.
+          const shift=sorted.filter(o=>o.y<n.y && Math.abs(o.y-n.y)<=16).length*13;
+          voice+=`<text x="${nx-22-shift}" y="${anchorY}" fill="currentColor" font-family="Noto Music,Apple Symbols,serif" font-size="25">${sign}</text>`;
+        }
+        signatureState[key]=desired;
+        const open=type===1||type===2;
+        voice+=`<ellipse cx="${nx}" cy="${n.y}" rx="${type===1?9.6:8.3}" ry="${type===1?5.8:5.5}" transform="rotate(-18 ${nx} ${n.y})" fill="${open?'var(--score-paper)':'currentColor'}" stroke="currentColor" stroke-width="2"/>`;
+      }
+      if(type!==1){
+        const high=Math.min(...list.map(n=>n.y)),low=Math.max(...list.map(n=>n.y));
+        const up=!bassVoice && high>=103;
+        if(up){voice+=`<path d="M${x+8} ${high}v-36" stroke="currentColor" stroke-width="2.2"/>`;if(type===8)voice+=`<path d="M${x+8} ${high-36}q27 12 9 29" stroke="currentColor" stroke-width="2.5" fill="none"/>`;}
+        else {voice+=`<path d="M${x-8} ${low}v36" stroke="currentColor" stroke-width="2.2"/>`;if(type===8)voice+=`<path d="M${x-8} ${low+36}q27 -14 13 -27" stroke="currentColor" stroke-width="2.5" fill="none"/>`;}
+      }
+      if(dotted)voice+=`<circle cx="${x+19}" cy="${list[Math.floor(list.length/2)].y-3}" r="2.9" fill="currentColor"/>`;
+      return voice;
+    }
+    output+=drawVoice(chord,false)||'';
+    output+=drawVoice(bass,true)||'';
+    return output;
+  }
+  function drawTies(notes,x1,x2){
+    if(x2-x1<5)return '';
+    return notes.map(n=>{
+      const y=n.y+10;
+      return `<path d="M${x1.toFixed(1)} ${y.toFixed(1)} Q${((x1+x2)/2).toFixed(1)} ${(y+15).toFixed(1)} ${x2.toFixed(1)} ${y.toFixed(1)}" fill="none" stroke="currentColor" stroke-width="1.6"/>`;
+    }).join('');
+  }
+  function getEvents(section){
+    const events=[];
+    const beats=song.meter;
+    section.bars.forEach((bar,index)=>{
+      for(let beat=0;beat<beats;beat++){
+        const raw=String(bar.chords[beat]||'').trim();
+        if(raw && raw!=='·'){
+          let notes=[];
+          try{notes=chordNotes(raw,song.key);}catch(e){console.warn('Kunne ikke notere akkord:',raw,e);}
+          events.push({slot:index*beats+beat,raw,notes});
+        }
+      }
+    });
+    return events;
+  }
+  function drawRow(section,startIndex){
+    const signature=song.timeSignature||'4/4',fifths=fifthsFor(song.key),n=song.meter;
+    const keyStart=75,barStart=keyStart+Math.abs(fifths)*17+54;
+    const barW=(W-barStart-13)/4;
+    const keyAcc=keyAccidentals(fifths);
+    const events=getEvents(section);
+    let svg=`<svg class="score-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escSvg(section.name)}: tradisjonelle noter, takt ${startIndex+1} til ${Math.min(startIndex+4,section.bars.length)}">`;
+    svg+=`<title>${escSvg(section.name)} – noter, takt ${startIndex+1}–${Math.min(startIndex+4,section.bars.length)}</title>`;
+    // Highlight slots remain in the notation DOM for the existing player.
+    for(let b=0;b<4;b++){
+      const barIndex=startIndex+b,x=barStart+b*barW;
+      if(barIndex>=section.bars.length)break;
+      for(let beat=0;beat<n;beat++){
+        const left=x+17+beat*(barW-34)/n;
+        svg+=`<rect class="score-beat" data-part="${section.id}" data-bar="${barIndex}" data-beat="${beat}" x="${left.toFixed(1)}" y="14" width="${((barW-34)/n).toFixed(2)}" height="224" fill="transparent" pointer-events="none"/>`;
+      }
+    }
+    svg+=staffLines(12)+drawClef()+drawKeySignature(fifths)+drawTimeSignature(signature,barStart-23);
+    // Separating measures does not change the four-measure rule.
+    for(let b=0;b<=4;b++){
+      const x=barStart+b*barW;
+      svg+=`<path d="M${x.toFixed(2)} 82V146" stroke="currentColor" stroke-width="${b===4?'3':'2.1'}"/>`;
+    }
+    for(let b=0;b<4;b++){
+      const barIndex=startIndex+b;if(barIndex>=section.bars.length)break;
+      const barX=barStart+b*barW;
+      const start=barIndex*n,end=start+n;
+      const boundaries=[start,...events.filter(e=>e.slot>start&&e.slot<end).map(e=>e.slot),end];
+      const slotW=(barW-34)/n;
+      const accidentals={...keyAcc};
+      let lastHead=null, lastNotes=null;
+      const heldFromPrevious=Boolean(events.some(e=>e.slot<start)&&!events.some(e=>e.slot===start));
+      for(let k=0;k<boundaries.length-1;k++){
+        const a=boundaries[k],z=boundaries[k+1];
+        const selected=[...events].reverse().find(e=>e.slot<=a);
+        const continuation=Boolean(selected && selected.slot<a);
+        const duration=z-a;
+        const chunks=durationPieces(duration,signature);
+        let cursor=a;
+        for(let j=0;j<chunks.length;j++){
+          const dur=chunks[j];
+          const x=barX+27+(cursor-start)*slotW;
+          const notes=selected?.notes||[];
+          svg+=`<g class="score-symbol" data-pos="${barIndex}:${cursor-start}">`;
+          if(notes.length){
+            svg+=drawChord(x,notes,dur,accidentals,continuation&&k===0&&j===0);
+            lastHead=x;lastNotes=notes;
+          }
+          else svg+=drawRest(x,dur);
+          svg+='</g>';
+          if(notes.length){
+            if(j>0)svg+=drawTies(notes,x-18,x-9); // Same chord, split rhythm inside a measure.
+            if(j<chunks.length-1){
+              const nx=barX+27+(cursor-start+dur.slots)*slotW;
+              svg+=drawTies(notes,x+10,nx-11);
+            }
+          }
+          cursor+=dur.slots;
+        }
+      }
+      // Tie sustained chords to the next measure; no artificial re-strike.
+      const continues=lastNotes && end<section.bars.length*n && !events.some(e=>e.slot===end);
+      if(continues){
+        if(b<3 && barIndex+1<section.bars.length){
+          const nextBarX=barStart+(b+1)*barW;
+          svg+=drawTies(lastNotes,lastHead+10,nextBarX+17);
+        }else{
+          svg+=drawTies(lastNotes,lastHead+10,barX+barW-4);
+        }
+      }
+      if(b===0 && heldFromPrevious){
+        const entering=[...events].reverse().find(e=>e.slot<start);
+        if(entering?.notes?.length)svg+=drawTies(entering.notes,barX+4,barX+18);
+      }
+    }
+    svg+='</svg>';
+    return `<div class="score-row" data-score-start="${startIndex}">${svg}</div>`;
+  }
+  function printPages(){
+    // Measure the same SVG rows inside an A4-sized hidden measurement page.
+    const root=document.createElement('div');root.className='score-measurement-root';root.setAttribute('aria-hidden','true');document.body.append(root);
+    let paper,fragment,current,blocks;const result=[];
+    function newPage(){
+      paper=document.createElement('main');paper.className='score-measure-sheet';root.append(paper);
+      if(!result.length)paper.innerHTML=header();
+      blocks=[];result.push(blocks);fragment=null;current=null;
+    }
+    function fragmentFor(s,rowIndex){
+      fragment=document.createElement('section');fragment.className='score-measure-section';
+      fragment.innerHTML=`<div class="score-measure-heading">${esc(s.name)}${rowIndex?' (forts.)':''}</div>`;
+      paper.append(fragment);
+      current={s,from:rowIndex,to:rowIndex};blocks.push(current);
+    }
+    function fits(){
+      const boundary=paper.getBoundingClientRect().bottom-parseFloat(getComputedStyle(paper).paddingBottom)-2;
+      return fragment.getBoundingClientRect().bottom<=boundary+.5;
+    }
+    try{
+      newPage();
+      for(const s of song.sections){
+        const count=Math.ceil(s.bars.length/4);
+        for(let i=0;i<count;i++){
+          if(!current||current.s!==s)fragmentFor(s,i);
+          const wrap=document.createElement('div');wrap.innerHTML=drawRow(s,i*4);
+          const rowEl=wrap.firstElementChild;fragment.append(rowEl);
+          if(!fits()&&(paper.querySelectorAll('.score-row').length>1||paper.querySelector('.header'))){
+            rowEl.remove();
+            if(current.from===current.to){fragment.remove();blocks.pop();}
+            newPage();fragmentFor(s,i);fragment.append(rowEl);
+          }
+          current.to=i+1;
+        }
+        fragment=null;current=null;
+      }
+      return result.filter(page=>page.length)||[[]];
+    } finally {root.remove();}
+  }
+  return Object.freeze({row:drawRow,pagesForPrint:printPages,chordNotes,durationPieces});
 })();
 
 // Keep editor API names explicit for manual testing and future maintenance.
@@ -3983,6 +4397,23 @@ document.addEventListener('keydown',e=>{if(!stage||e.target.matches('input,texta
 function setStage(value){finishEdit();stage=value;document.body.classList.toggle('stage',stage);$('#stage').setAttribute('aria-pressed',String(stage));render();window.scrollTo({top:0,behavior:'instant'});if(!stage&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
 let restoreStageAfterPrint=false;window.addEventListener('beforeprint',()=>{if(stage){restoreStageAfterPrint=true;stage=false;document.body.classList.remove('stage');render()}});window.addEventListener('afterprint',()=>{if(restoreStageAfterPrint){restoreStageAfterPrint=false;stage=true;document.body.classList.add('stage');render()}});$('#print').onclick=()=>{finishEdit();if(!stage)render();window.print()};
 $('#stage').onclick=()=>setStage(!stage);
+function updateNotationLabel(){
+ const button=$('#notesModeBtn');if(!button)return;
+ button.setAttribute('aria-pressed',String(notationMode));
+ const label=notationMode?'Akkorder':'Noter';
+ $('#notesModeLabel').textContent=label;
+ button.title=notationMode?'Vis Nashville-akkorder igjen':'Vis tradisjonelle pianonoter (diskantnøkkel)';
+ const overflow=$('#moreMenu [data-toolbar-action="notes"]');
+ if(overflow)overflow.textContent=notationMode?'Vis Nashville-akkorder':'Vis tradisjonelle noter';
+}
+function toggleNotationMode(){
+ finishEdit();
+ if(typeof SectionAudioPlayer!=='undefined')SectionAudioPlayer.stop(true);
+ notationMode=!notationMode;
+ render();
+ status(notationMode?'Tradisjonelle noter: diskantnøkkel, akkorder i grunnstilling. Bytt til Akkorder for å redigere.':'Nashville-redigering aktiv');
+}
+$('#notesModeBtn').onclick=toggleNotationMode;
 function updateChordModeLabel(){
  const text=mode==='numbers'?'Bytt til akkordnavn':'Bytt til Nashville-tall';
  $('#chordModeLabel').textContent=text;
@@ -4022,6 +4453,7 @@ $('#moreMenu').addEventListener('click',e=>{
  $('#moreMenu').open=false;
  if(action==='file'){$('#fileMenu').open=true;return}
  if(action==='chords'){toggleChordMode();return}
+ if(action==='notes'){toggleNotationMode();return}
  $('#'+action)?.click();
 });
 
@@ -4315,6 +4747,299 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 window.addEventListener('resize',()=>fitVisibleChords(),{passive:true});
 document.addEventListener('fullscreenchange',()=>fitVisibleChords());
 
+</script>
+<script id="nashville-section-audio">
+/* Browser-only, sample-free preview. Uses the same Nashville pitch and tempo
+   calculations as MIDI export but NEVER adds notes to song data or MIDI files. */
+const SectionAudioPlayer = (() => {
+  'use strict';
+  const PPQ = 480;
+  const LOOKAHEAD = 0.22; // Seconds of audio scheduled ahead of the playhead.
+  const HEARTBEAT_MS = 35;
+  const PLAYER_START_DELAY = 0.075;
+  let audioContext = null;
+  let playing = null;
+  let generation = 0;
+  let lastHighlight = [];
+
+  function audio() {
+    if (audioContext && audioContext.state !== 'closed') return audioContext;
+    const Constructor = window.AudioContext || window.webkitAudioContext;
+    if (!Constructor) throw Error('Denne nettleseren støtter ikke lydavspilling (Web Audio).');
+    audioContext = new Constructor({latencyHint: 'interactive'});
+    return audioContext;
+  }
+
+  function layersForSound(soundName) {
+    const value = String(soundName || 'Piano').toLocaleLowerCase('nb-NO');
+    const electric = value.includes('elektrisk') || value.includes('rhodes') || value.includes('wurlitzer') || value.includes('el-piano');
+    const organ = value.includes('orgel') || value.includes('organ');
+    const strings = value.includes('strings') || value.includes('stryk');
+    const pads = value.includes('pad');
+    const synth = value.includes('synth');
+    const piano = value.includes('piano') || (!electric && !organ && !strings && !pads && !synth);
+    const layers = [];
+    if (piano) layers.push({kind: electric ? 'electric' : 'piano', strength: .9});
+    else if (electric) layers.push({kind: 'electric', strength: .9});
+    if (organ) layers.push({kind: 'organ', strength: piano || electric ? .33 : .85});
+    if (pads) layers.push({kind: 'pad', strength: piano || electric || organ ? .33 : .83});
+    if (strings) layers.push({kind: 'strings', strength: piano || electric ? .30 : .83});
+    if (synth) layers.push({kind: 'synth', strength: piano ? .35 : .8});
+    if (!layers.length) layers.push({kind: 'piano', strength: 1});
+    return layers;
+  }
+
+  function frequency(midiNote) { return 440 * 2 ** ((midiNote - 69) / 12); }
+  function oscillator(ctx, destination, frequencyHz, type, gainValue, startAt, stopAt, detune=0) {
+    const osc = ctx.createOscillator();
+    const level = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(frequencyHz, startAt);
+    if (detune) osc.detune.setValueAtTime(detune, startAt);
+    level.gain.value = gainValue;
+    osc.connect(level);
+    level.connect(destination);
+    osc.start(startAt);
+    osc.stop(stopAt);
+    osc.onended = () => {osc.disconnect();level.disconnect();};
+    return osc;
+  }
+
+  function noteVoice(session, midiNote, kind, layerStrength, noteCount, when, until) {
+    const ctx = session.ctx;
+    // A few basic oscillators form a lightweight keyboard sound; no soundfont
+    // download or network permission is needed on iPhone or desktop.
+    const duration = Math.max(.035, until - when);
+    const attack = Math.min(duration * .22, {piano:.009,electric:.014,organ:.020,pad:.30,strings:.17,synth:.042}[kind]);
+    const release = Math.min(duration * .30, {piano:.08,electric:.11,organ:.10,pad:.28,strings:.22,synth:.17}[kind]);
+    const offAt = Math.max(when + .03, until);
+    const start = Math.max(when, ctx.currentTime + .004);
+    const end = Math.max(offAt, start + .04);
+    const vca = ctx.createGain();
+    const perNote = .19 * layerStrength / Math.sqrt(Math.max(1, noteCount));
+    vca.gain.setValueAtTime(0.00001, start);
+    vca.gain.linearRampToValueAtTime(Math.max(.00002, perNote), start + Math.min(attack, (end-start)*.25));
+    if (kind === 'piano' || kind === 'electric') {
+      const early = Math.max(start + .03, Math.min(end - Math.max(.07,release), start + (kind === 'piano' ? 1.9 : 2.7)));
+      if (early > start + attack) {
+        vca.gain.exponentialRampToValueAtTime(Math.max(.00002, perNote * (kind === 'piano' ? .08 : .14)), early);
+      }
+    } else {
+      const sustainUntil = Math.max(start + attack + .005, end - release);
+      if (sustainUntil < end) vca.gain.setValueAtTime(perNote * .78, sustainUntil);
+    }
+    vca.gain.exponentialRampToValueAtTime(.00001, end);
+    vca.connect(session.bus);
+    const hz = frequency(midiNote);
+    const stopOsc = end + .025;
+    if (kind === 'piano') {
+      oscillator(ctx,vca,hz,'triangle',.75,start,stopOsc);
+      oscillator(ctx,vca,hz*2,'sine',.18,start,stopOsc);
+      oscillator(ctx,vca,hz*3,'sine',.055,start,stopOsc);
+    } else if (kind === 'electric') {
+      // FM-like electric-piano overtones; bright attack with quick decay.
+      oscillator(ctx,vca,hz,'sine',.8,start,stopOsc);
+      oscillator(ctx,vca,hz*2,'sine',.20,start,stopOsc);
+      oscillator(ctx,vca,hz*3.01,'sine',.06,start,stopOsc);
+    } else if (kind === 'organ') {
+      oscillator(ctx,vca,hz,'sine',.65,start,stopOsc);
+      oscillator(ctx,vca,hz*2,'sine',.23,start,stopOsc);
+      oscillator(ctx,vca,hz*3,'sine',.12,start,stopOsc);
+    } else if (kind === 'pad') {
+      oscillator(ctx,vca,hz,'sine',.68,start,stopOsc);
+      oscillator(ctx,vca,hz*.997,'triangle',.24,start,stopOsc);
+    } else if (kind === 'strings') {
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';filter.frequency.setValueAtTime(1600,start);
+      filter.connect(vca);
+      oscillator(ctx,filter,hz,'sawtooth',.29,start,stopOsc,-5);
+      oscillator(ctx,filter,hz,'sawtooth',.29,start,stopOsc,5);
+    } else if (kind === 'synth') {
+      oscillator(ctx,vca,hz,'triangle',.72,start,stopOsc);
+      oscillator(ctx,vca,hz*2,'sine',.19,start,stopOsc);
+    }
+  }
+
+  function buildPartEvents(sectionId) {
+    const section = part(sectionId);
+    if (!section) throw Error('Sangdelen finnes ikke.');
+    const timeline = midiTimeline(completeSong());
+    const index = song.sections.findIndex(entry => entry.id === sectionId);
+    const timing = timeline.sections[index];
+    if (!timing) throw Error('Sangdelens tidslinje mangler.');
+    const secPerTick = timeline.microsecondsPerQuarter / (1e6 * PPQ);
+    const secondsPerSlot = timeline.ticksPerSlot * secPerTick;
+    const duration = (timing.endTick - timing.startTick) * secPerTick;
+    const musicalKey = parseKey(song.key || 'C');
+    if (!musicalKey) throw Error('Ukjent toneart. Bruk for eksempel C, Bb eller Am.');
+    const chordChanges = [];
+    section.bars.forEach((bar,indexBar) => {
+      for (let beat=0; beat < timeline.numerator; beat++) {
+        const raw = String(bar.chords?.[beat] || '').trim();
+        if (!raw || raw==='·') continue;
+        let pitches;
+        try { pitches = MidiFile.chordPitches(raw, musicalKey); }
+        catch (e) {throw Error(`${section.name}, takt ${indexBar + 1}, slag ${beat + 1}: ${e.message}`);}
+        chordChanges.push({time: (indexBar * timeline.numerator + beat) * secondsPerSlot, pitches, raw});
+      }
+    });
+    chordChanges.forEach((change,i)=>{
+      change.end = chordChanges[i+1]?.time ?? duration;
+    });
+    return {
+      sectionId, name:section.name, signature:timeline.signature,
+      numBeats:timeline.numerator, totalBars:section.bars.length,
+      secondsPerSlot,duration,chordChanges,
+      layers:layersForSound(song.sound),sound: song.sound || 'Piano'
+    };
+  }
+
+  function clearHighlights() {
+    for (const el of lastHighlight) {
+      el.classList.remove('is-audio-active-beat','is-audio-active-bar');
+    }
+    lastHighlight = [];
+    document.querySelectorAll('#pages .section.is-audio-playing').forEach(section => section.classList.remove('is-audio-playing'));
+  }
+
+  function updateButtons() {
+    document.querySelectorAll('#pages [data-play-section]').forEach(button => {
+      const id = Number(button.dataset.playSection);
+      const selected = playing?.id===id;
+      const name = part(id)?.name || 'sangdelen';
+      button.setAttribute('aria-pressed', String(selected));
+      button.setAttribute('aria-label', selected?`Stopp ${name}`:`Spill ${name}`);
+      button.title = selected?`Stopp ${name} umiddelbart`:`Spill ${name} fra begynnelsen`;
+      const label=button.querySelector('.section-play-label');
+      if(label)label.textContent=selected?'Stopp':'Spill';
+    });
+  }
+
+  function highlight(active, force=false) {
+    const elapsed = Math.max(0,Math.min(active.duration, active.ctx.currentTime - active.startedAt));
+    const slot=Math.min(active.totalBars*active.numBeats-1,Math.floor(elapsed/active.secondsPerSlot));
+    if (!force && slot === active.lastSlot && lastHighlight.every(node=>node.isConnected)) return;
+    active.lastSlot = slot;
+    clearHighlights();
+    document.querySelectorAll(`#pages .section[data-section="${active.id}"]`).forEach(section=>section.classList.add('is-audio-playing'));
+    const bar=Math.floor(slot/active.numBeats),beat=slot%active.numBeats;
+    const nodes=document.querySelectorAll(`#pages .beat[data-part="${active.id}"][data-bar="${bar}"][data-beat="${beat}"], #pages .score-beat[data-part="${active.id}"][data-bar="${bar}"][data-beat="${beat}"]`);
+    nodes.forEach(node => {
+      node.classList.add('is-audio-active-beat');lastHighlight.push(node);
+      const barElement=node.closest('.bar');if(barElement){barElement.classList.add('is-audio-active-bar');lastHighlight.push(barElement);}
+    });
+    // Keep the current beat in view during playback on both desktop and mobile.
+    if (bar !== active.lastScrolledBar && nodes.length) {
+      active.lastScrolledBar=bar;
+      const node=nodes[0];
+      const bounds=node.getBoundingClientRect();
+      if(bounds.left < 0 || bounds.right > window.innerWidth || bounds.top < 75 || bounds.bottom > window.innerHeight)
+        node.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});
+    }
+  }
+
+  function stop(silent=false) {
+    generation++;
+    if (!playing) return;
+    const old=playing;playing=null;
+    clearInterval(old.timer);
+    if (old.bus && old.ctx) {
+      const now=old.ctx.currentTime;
+      old.bus.gain.cancelScheduledValues(now);
+      old.bus.gain.setValueAtTime(Math.max(.00001,old.bus.gain.value),now);
+      old.bus.gain.linearRampToValueAtTime(.00001,now+.018);
+      setTimeout(()=>{try{old.bus.disconnect();}catch(_e){}},45);
+    }
+    clearHighlights();updateButtons();
+    if(!silent)status(`Stoppet «${old.name}»`);
+  }
+
+  function schedule(active) {
+    if(playing!==active)return;
+    if(active.ctx.state==='suspended' || active.ctx.state==='interrupted'){
+      stop(true);status('Lyden ble avbrutt av nettleseren. Trykk Spill for å starte på nytt.');return;
+    }
+    const current=active.ctx.currentTime;
+    while(active.nextChord < active.chordChanges.length) {
+      const chord=active.chordChanges[active.nextChord];
+      const at=active.startedAt + chord.time;
+      if(at>current+LOOKAHEAD)break;
+      active.nextChord++;
+      const off=active.startedAt + chord.end;
+      if(off<=current+.01)continue;
+      const when=Math.max(current+.006,at);
+      for(const layer of active.layers) {
+        for(const pitch of chord.pitches)
+          noteVoice(active,pitch,layer.kind,layer.strength,chord.pitches.length,when,off);
+      }
+    }
+    if(current>=active.startedAt+active.duration-.003){
+      stop(true);status(`«${active.name}» ferdig spilt`);return;
+    }
+    highlight(active);
+  }
+
+  async function play(sectionId) {
+    // Repeated press on the same section = Stop. Other sections replace playback.
+    if(playing?.id===sectionId){stop();return;}
+    stop(true);
+    const token=++generation;
+    let plan,ctx;
+    try{
+      plan=buildPartEvents(sectionId);
+      ctx=audio(); // Create/resume directly inside the user click for iOS Safari.
+    }catch(error){status('Kunne ikke starte lyd: '+error.message);alert('Kunne ikke spille av: '+error.message);return;}
+    const bus=ctx.createGain();bus.gain.value=.83;bus.connect(ctx.destination);
+    const active={...plan,id:sectionId,ctx,bus,timer:null,nextChord:0,lastSlot:-1,lastScrolledBar:-1,startedAt:Infinity};
+    playing=active;updateButtons();
+    try{
+      if(ctx.state!=='running')await ctx.resume();
+      if(token!==generation || playing!==active){bus.disconnect();return;}
+      if(ctx.state!=='running')throw Error('Nettleseren tillot ikke lydavspilling.');
+      active.startedAt=ctx.currentTime + PLAYER_START_DELAY;
+      schedule(active);
+      active.timer=setInterval(()=>schedule(active),HEARTBEAT_MS);
+      status(`Spiller «${plan.name}» · ${plan.totalBars} takter · ${plan.sound}`);
+    }catch(error){
+      if(playing===active)stop(true);
+      status('Kunne ikke starte lyd: '+error.message);
+    }
+  }
+
+  document.getElementById('pages').addEventListener('click',event=>{
+    const button=event.target.closest('[data-play-section]');
+    if(!button)return;
+    event.preventDefault();
+    play(Number(button.dataset.playSection));
+  });
+  // A changed song/taktart/chord invalidates the scheduled snapshot.
+  document.getElementById('pages').addEventListener('input',event=>{
+    if(playing && event.target.matches('input,textarea,select'))stop(true);
+  },true);
+  document.getElementById('pages').addEventListener('change',event=>{
+    if(playing && event.target.matches('input,textarea,select'))stop(true);
+  },true);
+  document.addEventListener('click',event=>{
+    if(!playing)return;
+    if(event.target.closest('[data-act]:not([data-act="editlyrics"]),#new,#libraryNew,[data-library-action="open"],[data-library-action="delete"],#undo,#redo'))stop(true);
+  },true);
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden)stop(true); // iOS may interrupt and suspend Web Audio.
+  });
+  window.addEventListener('pagehide',()=>stop(true));
+  const observer=new MutationObserver(()=>{
+    if(!playing)return;
+    if(!part(playing.id)){stop(true);return;}
+    updateButtons();highlight(playing,true);
+  });
+  observer.observe(document.getElementById('pages'),{childList:true});
+  updateButtons();
+  return Object.freeze({play,stop,getState:()=>playing?{
+    id:playing.id,name:playing.name,duration:playing.duration,
+    bars:playing.totalBars,beat:Math.max(0,playing.lastSlot),sound:playing.sound,
+    chords:playing.chordChanges.length,audioState:playing.ctx.state
+  }:null, getPlan:buildPartEvents, layersForSound});
+})();
 </script>
 <script id="ui-theme-controller">
 (() => {
