@@ -3,7 +3,22 @@
 <html lang="no">
 <head>
 <meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Nashville Song Editor</title>
+<title>Nashville Song Editor – tydelige septim-, none- og undecimakkorder</title>
+<meta id="page-theme-color" name="theme-color" content="#F3F5F8"/>
+<!-- Browser chrome on iPhone Duo uses the page background color outside the viewport. -->
+<script id="iphone-duo-early-theme">
+(function(){
+  const modeKey='nashville-song-editor-ui-theme';
+  let mode='auto';
+  try { const saved=localStorage.getItem(modeKey); if(['auto','light','dark'].includes(saved)) mode=saved; } catch(_) {}
+  const effective = mode==='auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light') : mode;
+  const color = effective==='dark'?'#101b2c':'#f3f5f8';
+  document.documentElement.dataset.uiTheme=effective;
+  document.documentElement.style.backgroundColor=color;
+  document.documentElement.style.colorScheme=effective;
+  document.getElementById('page-theme-color').setAttribute('content',color);
+})();
+</script>
 <style>
 :root{--ink:#263343;--muted:#718094;--edge:#a1adba;--blue:#244267;--bg:#e9eef4;--light:#eaf2ff;--white:#fff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.4 Arial,Helvetica,sans-serif;color:var(--ink)}button,input,select{font:inherit}button{cursor:pointer}.toolbar{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid #ccd5e0;box-shadow:0 2px 8px #0001;padding:10px max(12px,calc((100vw - 1180px)/2));display:flex;flex-wrap:wrap;gap:8px;align-items:center}.brand{font-size:15px;font-weight:800;margin-right:8px;white-space:nowrap}.brand small{font-weight:400;color:var(--muted)}.toolbar button,.toolbar select,.bottom-add{background:white;border:1px solid #c2cbd6;padding:8px 11px;border-radius:7px;color:var(--ink);min-height:36px}.toolbar button.primary,.bottom-add{background:var(--blue);border-color:var(--blue);color:#fff}.toolbar button:disabled{opacity:.38;cursor:default}.toolbar button:hover:not(:disabled),.section-tools button:hover{filter:brightness(.94)}.toolbar select{max-width:170px}.spacer{flex:1}.statusline{max-width:1000px;margin:10px auto;color:#526579;font-size:12px;padding:0 12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.hint{max-width:1000px;margin:0 auto 12px;padding:0 12px;color:#607083;font-size:12px}.pages{padding:0 12px 16px}.page{width:210mm;min-height:297mm;height:297mm;overflow:hidden;margin:0 auto 18px;padding:12mm 12mm 11mm;background:white;box-shadow:0 5px 22px #1928382c;position:relative}.header{display:grid;grid-template-columns:52mm minmax(0,1fr) 52mm;gap:4mm;align-items:end;margin-bottom:9mm}.header-left{display:grid;grid-template-columns:1fr 1fr;gap:4mm;min-width:0}.field{min-width:0}.field-value{height:10mm;padding:2mm 1mm 0;width:100%;min-width:0;border:0;border-bottom:.7pt solid var(--edge);border-radius:0;outline:0;font-weight:700;color:var(--ink);background:transparent;font-size:11pt}.field.title .field-value{text-align:center}.field.sound .field-value{text-align:right}.field-label{font-size:7pt;color:var(--muted);padding-top:1.3mm}.field.title .field-label{text-align:center}.field.sound .field-label{text-align:right}.field-value:focus,.section-title:focus{background:var(--light);outline:1px solid #8fb7e4}.section{margin-bottom:4mm;break-inside:avoid}.section-heading{height:10mm;display:flex;justify-content:space-between;gap:4mm;align-items:center}.section-title{font-weight:800;font-size:11pt;padding:2px 3px;border:1px solid transparent;min-width:0;max-width:72mm;width:100%;outline:0;background:transparent;text-transform:uppercase;color:var(--ink)}.section-tools{display:flex;gap:3px;align-items:center}.section-tools button{background:#f3f6fa;border:1px solid #dde3ec;border-radius:4px;padding:3px 6px;font-size:10px;white-space:nowrap;color:#35465a}.section-tools button.danger{color:#a13b3b}.music-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2mm;margin-bottom:3mm;height:16mm;break-inside:avoid}.bar-pair{min-width:0;position:relative}.bar{height:14mm;border:.85pt solid var(--edge);border-radius:1.5mm;display:grid;grid-template-columns:repeat(var(--meter),minmax(0,1fr));align-items:stretch;min-width:0;overflow:hidden}.bar.empty{border-style:dashed;opacity:.5}.beat{display:block;min-width:0;width:100%;height:100%;padding:0 1px;text-align:center;border:0;border-right:1px dotted #d8e0e8;border-radius:0;background:transparent;font-weight:750;font-size:9pt;letter-spacing:-.22px;color:var(--ink);outline:none;text-overflow:clip}.beat:last-child{border-right:0}.beat::placeholder{color:#c6cdd5;font-weight:400}.beat:focus{background:#e5efff;box-shadow:inset 0 0 0 1.5px #4c89cf}.beat[readonly]{cursor:default;color:#234765;background:#f6f9fd}.beat.long{font-size:7.8pt;letter-spacing:-.45px}.beat.verylong{font-size:6.4pt;letter-spacing:-.5px}.beat.invalid{color:#b05d20}.bar-num{position:absolute;top:-2.2mm;left:2mm;font-size:6.5pt;color:#b5beca;display:none}.page-count{position:absolute;bottom:5mm;right:12mm;font-size:8pt;color:#9aa6b4}.bottom-add{display:block;margin:14px auto 40px}.empty-song{text-align:center;padding:30mm;color:var(--muted)}.hide-on-stage{display:initial}.stage{background:#131d28}.stage .toolbar{background:#1a2939;color:#e7edf6;border-color:#334a60}.stage .toolbar button,.stage .toolbar select{background:#293e54;color:white;border-color:#4c6279}.stage .toolbar button.primary{background:#496f9a}.stage .page{background:#172331;color:#edf4fd;box-shadow:0 0 0 1px #3a4e61}.stage .field-value,.stage .section-title,.stage .beat{color:#f0f5fc}.stage .beat{font-size:10pt}.stage .beat.long{font-size:8pt}.stage .beat.verylong{font-size:6.6pt}.stage .bar{border-color:#60768d}.stage .beat:focus{background:#315478}.stage .statusline,.stage .hint{color:#aebed0}.stage .section-tools{visibility:hidden}.stage .bottom-add{display:none}.stage .beat[readonly]{background:transparent}.stage .beat::placeholder{color:#6e8092}
@@ -2537,6 +2552,118 @@ body[data-ui-theme="dark"] #sectionLyricsDialog .part-lyrics-footer{background:#
 @media print{#sectionLyricsDialog,.lyric-controlbar,.lyric-timeline-scroll{display:none!important;}}
 
 </style>
+
+<style id="nashville-extension-view-typography">
+/* One visual layer per chord, overlaying the ordinary editable input. */
+.bar > .chord-view {
+  display:none; min-width:0; min-height:0; align-self:stretch; justify-self:stretch;
+  align-items:center; justify-content:center; white-space:nowrap;
+  pointer-events:none; overflow:hidden;
+  font-family:inherit; font-size:inherit; font-weight:800;
+  letter-spacing:-.03em; line-height:1; color:inherit;
+  font-variant-numeric:tabular-nums;
+}
+.bar > .chord-view .chord-root {font-size:1em; line-height:1;}
+.bar > .chord-view .chord-extension {
+  font-size:.64em; font-weight:800; line-height:1;
+  position:relative; top:-.26em; margin-left:.025em;
+}
+.bar > .chord-view .chord-bass {font-size:.76em; font-weight:700;}
+.bar > .chord-view .display-empty {font-size:.8em;opacity:.42;font-weight:400;}
+/* In the normal editor, keep the literal Nashville string editable. */
+@media screen {
+  body.stage #pages .bar > input.beat,
+  body.view-chords:not(.stage) #pages .bar > input.beat {color:transparent!important; caret-color:transparent!important;}
+  body.stage #pages .bar > input.beat::placeholder,
+  body.view-chords:not(.stage) #pages .bar > input.beat::placeholder {opacity:0!important;}
+  body.stage #pages .bar > .chord-view,
+  body.view-chords:not(.stage) #pages .bar > .chord-view {display:flex!important;}
+  body.stage #pages .bar > .chord-view {
+    color:#f5f8ff; background:#273a50;
+    border:1px solid #4a6480; border-radius:7px;
+  }
+  body.view-chords:not(.stage) #pages .bar > .chord-view {
+    color:var(--ink,#243448); background:#eef3f9;
+    border:1px solid #d1d9e4; border-radius:6px;
+  }
+  body[data-ui-theme="dark"].view-chords:not(.stage) #pages .bar > .chord-view {
+    color:#e9f3ff; background:#223247; border-color:#4c6179;
+  }
+}
+/* Print the proper chord symbol, preserving all four measures per row. */
+@media print {
+  #pages .bar > input.beat {color:transparent!important;caret-color:transparent!important;border-right-color:transparent!important;}
+  #pages .bar > input.beat::placeholder {opacity:0!important;}
+  #pages .bar > .chord-view {
+    display:flex!important; color:#263343!important; background:transparent!important;
+    border:0!important; border-right:1px dotted #d8e0e8!important;
+    border-radius:0!important; font-size:9pt!important;
+  }
+  #pages .bar > .chord-view:last-child {border-right:0!important;}
+  #pages .bar[style*="--meter:6"] > .chord-view {font-size:7.2pt!important;}
+}
+</style>
+<style id="nashville-slash-emphasis">
+/* Display only. The raw chord stays unchanged for editing and MIDI export. */
+.bar > .chord-view .chord-main,
+.bar > .chord-view .chord-slash-symbol {
+  display:inline-flex; align-items:baseline; justify-content:center;
+  white-space:nowrap; min-width:0;
+}
+.bar > .chord-view .chord-main {font-weight:800;}
+.bar > .chord-view .chord-slash {
+  font-size:.80em; font-weight:550; opacity:.82;
+  margin-left:.08em; margin-right:.045em;
+}
+.bar > .chord-view .chord-bass-note {
+  font-size:.78em; font-weight:650; letter-spacing:-.015em;
+}
+/* Ordinary Nashville editing: show the styled slash until the user focuses
+   the cell. On focus, show the unmodified input for quick typing. */
+@media screen {
+  body:not(.stage):not(.view-chords) #pages .bar > input.beat.chord-with-bass:not(:focus) {
+    color:transparent!important;
+  }
+  body:not(.stage):not(.view-chords) #pages .bar > input.beat.chord-with-bass:not(:focus) + .chord-view {
+    display:flex!important;
+  }
+  body:not(.stage):not(.view-chords) #pages .bar > input.beat.chord-with-bass:focus + .chord-view {
+    display:none!important;
+  }
+}
+/* In ordinary Nashville mode, extension chords use the same edit/display
+   split as slash chords. Unfocused inputs show a typeset, noninteractive
+   overlay; focused inputs show the exact raw source for editing. */
+@media screen {
+  body:not(.stage):not(.view-chords) #pages .bar > input.beat.chord-styled:not(:focus) {
+    color:transparent!important;
+    caret-color:transparent!important;
+  }
+  body:not(.stage):not(.view-chords) #pages .bar > input.beat.chord-styled:not(:focus) + .chord-view {
+    display:flex!important;
+  }
+  body:not(.stage):not(.view-chords) #pages .bar > input.beat.chord-styled:focus + .chord-view {
+    display:none!important;
+  }
+}
+/* Compact enough for A4, including slash chords with raised extensions. */
+@media print {
+  #pages .bar > .chord-view .chord-slash {opacity:1;}
+}
+</style>
+<style id="iphone-duo-browser-background">
+/* Safari 27.1 paints the control rail of iPhone Duo from the webpage background.
+   Set the ROOT canvas explicitly. This rail is outside the CSS viewport. */
+@media screen {
+  html { min-height:100%; background-color:#f3f5f8; color-scheme:light; }
+  html[data-ui-theme="dark"] { background-color:#101b2c!important; color-scheme:dark; }
+  html[data-ui-theme="light"] { background-color:#f3f5f8!important; color-scheme:light; }
+  html[data-ui-theme="dark"] body:not(.stage) { background-color:#101b2c!important; }
+  html[data-ui-theme="light"] body:not(.stage) { background-color:#f3f5f8!important; }
+  html[data-duo-stage="true"] { background-color:#081421!important; color-scheme:dark; }
+}
+@media print { html { background:#fff!important; color-scheme:light!important; } }
+</style>
 </head>
 <body>
 <div aria-label="Sangredigering" class="toolbar" role="toolbar">
@@ -3042,7 +3169,59 @@ function screenSummary(){
    </div>
  </section>`;
 }
-function barHtml(s,bIndex){const b=s.bars[bIndex];if(!b)return `<div class="bar-pair"><div class="bar empty" style="--meter:${song.meter}" aria-hidden="true"></div></div>`;return `<div class="bar-pair"><div class="bar" style="--meter:${song.meter}">${Array.from({length:song.meter},(_,i)=>{const raw=b.chords[i]||'',value=mode==='names'?translate(raw):raw;const size=value.length>10?'verylong':value.length>=6?'long':'';return `<input class="beat ${size} ${!validChord(raw)?'invalid':''}" data-part="${s.id}" data-bar="${bIndex}" data-beat="${i}" aria-label="${esc(s.name)} takt ${bIndex+1}, slag ${i+1}" value="${esc(value)}" placeholder="·" ${mode==='names'||stage?'readonly':''} autocomplete="off" spellcheck="false">`}).join('')}</div></div>`}
+// View-only typography for compact Nashville extensions. Chord data remains raw:
+// "57", "59" and "511" are stored exactly as entered, but displayed as 5⁷, 5⁹, 5¹¹.
+// Presentation only: keep the original Nashville chord untouched in song data.
+// Render slash chords with a prominent main chord and a smaller bass note.
+// The same HTML is used in chord-name mode, stage mode and A4 print.
+function formattedChordHtml(raw, visibleValue) {
+  const display = String(visibleValue || '').trim();
+  if (!display) return '<span class="display-empty">·</span>';
+  const normalized = display.replace(/♭/g, 'b').replace(/♯/g, '#');
+  const slash = normalized.indexOf('/');
+  const chordPart = slash === -1 ? normalized : normalized.slice(0, slash);
+  const bassPart = slash === -1 ? '' : normalized.slice(slash + 1);
+  const isName = mode === 'names';
+  const rootPattern = isName ? /^([A-GH][#b]?)(.*)$/i : /^([#b]?[1-7])(.*)$/;
+  const bassPattern = isName ? /^[A-GH][#b]?$/i : /^[#b]?[1-7]$/;
+  const rootMatch = chordPart.match(rootPattern);
+  if (!rootMatch || (slash !== -1 && !bassPattern.test(bassPart))) return esc(display);
+
+  const mainRoot = rootMatch[1];
+  const quality = rootMatch[2];
+  // Preserve superscripted 7/9/11, also for m7 / maj7 / m9 and similar chords.
+  // sus4 and add9 are left as their original textual chord qualities.
+  const ext = quality.match(/^(.*?)(11|9|7)$/);
+  const main = `<span class="chord-main"><span class="chord-root">${esc(mainRoot)}</span>${ext ? `${esc(ext[1])}<sup class="chord-extension">${esc(ext[2])}</sup>` : esc(quality)}</span>`;
+  if (slash === -1) return main;
+  return `<span class="chord-slash-symbol">${main}<span class="chord-slash">/</span><span class="chord-bass-note">${esc(bassPart)}</span></span>`;
+}
+
+function hasSlashBass(chord) {
+  return Boolean(parseNashville(chord)?.bass);
+}
+
+// Decorate all chords that need presentation typography, not only slash chords.
+// The original input text remains untouched for editing, JSON and MIDI export.
+function needsStyledChord(chord) {
+  const parsed = parseNashville(chord);
+  return Boolean(parsed && (parsed.bass || /(?:11|9|7)$/.test(parsed.quality)));
+}
+
+function barHtml(section, barIndex) {
+  const bar = section.bars[barIndex];
+  if (!bar) return `<div class="bar-pair"><div class="bar empty" style="--meter:${song.meter}" aria-hidden="true"></div></div>`;
+  const slots = Array.from({length:song.meter}, (_, i) => {
+    const raw = bar.chords[i] || '';
+    const value = mode === 'names' ? translate(raw) : raw;
+    const size = value.length > 10 ? 'verylong' : value.length >= 6 ? 'long' : '';
+    const label = `${section.name} takt ${barIndex + 1}, slag ${i + 1}${value ? ', akkord ' + value : ''}`;
+    // Both elements occupy one grid cell. Only the existing input is interactive;
+    // the beautifully typeset overlay is visible in read-only, scene and print.
+    return `<input class="beat ${size} ${hasSlashBass(raw)?'chord-with-bass':''} ${needsStyledChord(raw)?'chord-styled':''} ${!validChord(raw)?'invalid':''}" style="grid-column:${i+1};grid-row:1" data-part="${section.id}" data-bar="${barIndex}" data-beat="${i}" aria-label="${esc(label)}" value="${esc(value)}" placeholder="·" ${mode==='names'||stage?'readonly':''} autocomplete="off" spellcheck="false"><span class="chord-view" aria-hidden="true" style="grid-column:${i+1};grid-row:1" data-plain="${esc(value)}">${formattedChordHtml(raw,value)}</span>`;
+  }).join('');
+  return `<div class="bar-pair"><div class="bar" style="--meter:${song.meter}">${slots}</div></div>`;
+}
 // In the ordinary editor, show positioned lyrics immediately below the chord beats.
 // Print geometry intentionally uses row() without lyrics so A4 pagination is unchanged.
 function row(s,start,withLyrics=false){
@@ -3100,6 +3279,8 @@ function fitChord(el){
   if(chordCtx.measureText(text).width<=width)break;
  }
  el.style.fontSize=Math.max(min,size).toFixed(2)+'px';
+ const display=el.nextElementSibling;
+ if(display?.classList.contains('chord-view'))display.style.fontSize=el.style.fontSize;
  el.title=text;
 }
 function fitVisibleChords(){requestAnimationFrame(()=>$$('#pages .beat').forEach(fitChord))}
@@ -3175,6 +3356,7 @@ function pagesForPrint(){
 }
 
 function render(focus){
+ document.body.classList.toggle('view-chords', mode==='names');
  const pages=stage?[song.sections.map(s=>({s,from:0,to:Math.ceil(s.bars.length/4)}))]:pagesForPrint();
  const screenHeader=`<div class="song-heading-screen">${screenSummary()}</div>`;
  $('#pages').innerHTML=screenHeader+pages.map((blocks,i)=>`<main class="page" aria-label="A4 side ${i+1}">${i===0?header().replace('class="song-heading-section"','class="song-heading-section print-only-header"'):''}${blocks.length?blocks.map(b=>section(b.s,b.from,b.to)).join(''):'<div class="empty-song">Legg til en sangdel for å starte</div>'}<div class="page-count">${i+1} / ${pages.length}</div></main>`).join('');
@@ -3263,6 +3445,14 @@ function onPageInput(event) {
   if (!bar) return;
   const chord = input.value.replace(/[\r\n]+/g, '').slice(0, 35);
   bar.chords[Number(input.dataset.beat)] = chord;
+  // Keep the print/read-only rendering current even before the next full render.
+  const overlay = input.nextElementSibling;
+  if (overlay?.classList.contains('chord-view')) {
+    overlay.innerHTML = formattedChordHtml(chord, chord);
+    overlay.dataset.plain = chord;
+  }
+  input.classList.toggle('chord-with-bass', hasSlashBass(chord));
+  input.classList.toggle('chord-styled', needsStyledChord(chord));
   fitChord(input);
   input.classList.toggle('invalid', !validChord(chord));
   saveLocal();
@@ -4145,10 +4335,22 @@ document.addEventListener('fullscreenchange',()=>fitVisibleChords());
 
   let choice = loadPreference();
 
+  function syncBrowserCanvas(effective) {
+    const stageActive = document.body.classList.contains('stage');
+    const color = stageActive ? '#081421' : effective === 'dark' ? '#101b2c' : '#f3f5f8';
+    document.documentElement.dataset.uiTheme = effective;
+    document.documentElement.dataset.duoStage = String(stageActive);
+    document.documentElement.style.backgroundColor = color;
+    document.documentElement.style.colorScheme = stageActive ? 'dark' : effective;
+    const themeMeta = document.getElementById('page-theme-color');
+    if (themeMeta) themeMeta.setAttribute('content', color);
+  }
+
   function applyTheme() {
     const effective = choice === 'auto' ? (systemTheme.matches ? 'dark' : 'light') : choice;
     document.body.dataset.uiTheme = effective;
     document.body.dataset.uiThemeMode = choice;
+    syncBrowserCanvas(effective);
     select.value = choice;
     label.textContent = choice === 'auto' ? 'Automatisk' : choice === 'light' ? 'Lys' : 'Mørk';
     picker.title = choice === 'auto'
@@ -4167,6 +4369,14 @@ document.addEventListener('fullscreenchange',()=>fitVisibleChords());
   const onSystemChange = () => { if (choice === 'auto') applyTheme(); };
   if (typeof systemTheme.addEventListener === 'function') systemTheme.addEventListener('change', onSystemChange);
   else if (typeof systemTheme.addListener === 'function') systemTheme.addListener(onSystemChange);
+
+  // Scene mode switches body.stage elsewhere in the app.
+  // Keep the Safari outer control rail aligned with the active canvas.
+  const stageObserver = new MutationObserver(() => {
+    const effective = document.body.dataset.uiTheme || 'light';
+    syncBrowserCanvas(effective);
+  });
+  stageObserver.observe(document.body, {attributes:true, attributeFilter:['class']});
 
   applyTheme();
 })();
